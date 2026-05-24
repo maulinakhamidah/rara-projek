@@ -1,0 +1,190 @@
+:root {
+    --bg: #04060f;
+    --card: rgba(13, 18, 33, 0.55);
+    --border-color: rgba(56, 189, 248, 0.15);
+    --accent: #38bdf8;
+    --accent-glow: #818cf8;
+    --text: #f3f4f6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { 
+    background-color: var(--bg); 
+    color: var(--text); 
+    height: 100vh; 
+    width: 100vw; 
+    overflow: hidden; 
+    position: relative;
+}
+
+/* ================= BACKGROUND DEKORASI ANIMASI ULTAH MURNI CSS ================= */
+.birthday-bg-decorations {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Animasi Balon Terbang Melayang */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 2.5rem;
+    opacity: 0.18;
+    animation: floatUp 12s linear infinite;
+}
+.balloon:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 14s; }
+.balloon:nth-child(2) { left: 25%; animation-delay: 3s; animation-duration: 11s; }
+.balloon:nth-child(3) { left: 45%; animation-delay: 7s; animation-duration: 15s; }
+.balloon:nth-child(4) { left: 70%; animation-delay: 2s; animation-duration: 12s; }
+.balloon:nth-child(5) { left: 88%; animation-delay: 5s; animation-duration: 13s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+}
+
+/* Partikel Bintang Berkedip Manis */
+.sparkle {
+    position: absolute;
+    color: var(--accent);
+    opacity: 0.3;
+    animation: blink 4s ease-in-out infinite;
+}
+.sparkle:nth-child(6) { top: 15%; left: 15%; font-size: 1.2rem; animation-delay: 0s; }
+.sparkle:nth-child(7) { top: 40%; right: 12%; font-size: 1.5rem; animation-delay: 1.5s; }
+.sparkle:nth-child(8) { bottom: 25%; left: 10%; font-size: 1rem; animation-delay: 0.8s; }
+.sparkle:nth-child(9) { bottom: 15%; right: 20%; font-size: 1.3rem; animation-delay: 2.3s; }
+
+@keyframes blink {
+    0%, 100% { transform: scale(0.8); opacity: 0.1; }
+    50% { transform: scale(1.2); opacity: 0.4; text-shadow: 0 0 10px var(--accent); }
+}
+
+/* ================= DESIGN INTERFACE ENGINE ================= */
+nav {
+    position: fixed; right: 40px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 20px; z-index: 100;
+    opacity: 0; transition: 1s ease;
+}
+nav.show { opacity: 1; }
+.nav-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.2);
+    border: none; cursor: pointer; transition: all 0.4s ease;
+}
+.nav-dot.active { 
+    background: var(--accent); 
+    transform: scale(1.6); 
+    box-shadow: 0 0 15px var(--accent); 
+}
+
+.container { position: relative; height: 100vh; width: 100vw; z-index: 5; }
+
+section {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 40px; opacity: 0; visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+section.active { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.content { max-width: 650px; width: 100%; text-align: center; }
+.content.full-width { max-width: 720px; }
+
+.hero-text { font-size: clamp(2.2rem, 4.5vw, 4.5rem); font-weight: 900; letter-spacing: -3px; line-height: 0.95; margin-bottom: 10px; }
+.accent-gradient {
+    background: linear-gradient(135deg, var(--accent) 30%, var(--accent-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.sub-text { font-size: 1.1rem; opacity: 0.4; margin-bottom: 40px; letter-spacing: 0.5px; }
+
+/* PLAT CARD GLASSMORPHISM INTERFACE */
+.music-card {
+    background: var(--card); padding: 20px 25px; border-radius: 20px;
+    display: flex; align-items: center; gap: 20px; text-align: left;
+    margin-bottom: 25px; border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.play-btn {
+    width: 52px; height: 52px; border-radius: 50%; 
+    background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+    border: none; cursor: pointer; font-size: 1.3rem; color: #000;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+}
+.play-btn:hover { transform: scale(1.1); }
+.music-card p { font-size: 0.9rem; opacity: 0.5; }
+
+.letter-box {
+    background: var(--card); padding: 45px; border-radius: 28px;
+    text-align: left; border: 1px solid var(--border-color);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5); 
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+    display: none;
+}
+.letter-box.show { display: block; animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.letter-header { font-weight: 900; margin-bottom: 20px; font-size: 1.35rem; letter-spacing: 0.5px; }
+.letter-body { font-size: 1.08rem; line-height: 1.85; color: #e5e7eb; }
+
+
+/* SIGNATURE */
+.letter-signature { margin-top: 35px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; }
+.signature-note { font-style: italic; opacity: 0.5; font-size: 0.95rem; }
+.signature-name { font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 1.2rem; color: #fff; margin-top: 4px; display: inline-block; }
+
+/* BUTTON SEE VIDEO SEAMLESS */
+.video-btn-aesthetic {
+    background: none; border: none; color: var(--accent);
+    font-weight: 800; font-size: 1.05rem; cursor: pointer;
+    margin-top: 25px; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s ease;
+}
+.video-btn-aesthetic:hover { color: #ffffff; transform: translateX(3px); }
+.arrow-icon { transition: transform 0.3s ease; }
+.video-btn-aesthetic:hover .arrow-icon { transform: translateX(5px); }
+
+/* VIDEO INTERFACE POP-UP */
+.video-popup-container {
+    background: rgba(10, 15, 30, 0.7); border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px; padding: 18px; box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6);
+    width: 100%;
+}
+section.active .video-popup-container { animation: popupBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.video-popup-header { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 15px 5px; }
+.popup-dots { display: flex; gap: 6px; }
+.popup-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.popup-dots span:nth-child(1) { background: #ff5f56; }
+.popup-dots span:nth-child(2) { background: #ffbd2e; }
+.popup-dots span:nth-child(3) { background: #27c93f; }
+.popup-title { font-size: 0.85rem; font-weight: 600; opacity: 0.35; padding-right: 35px; }
+
+.video-frame { border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* PRIMARY ACTION BUTTON */
+.primary-btn {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-glow) 100%); 
+    color: #04060f; border: none; padding: 18px 45px; border-radius: 14px;
+    font-weight: 800; cursor: pointer; font-size: 1rem;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25); transition: all 0.3s ease;
+}
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.4); }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popupBounce {
+    0% { opacity: 0; transform: scale(0.93) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
