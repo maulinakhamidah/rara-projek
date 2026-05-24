@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="birthday-bg-decorations">
+        <div class="balloon">🎈</div><div class="balloon">🎈</div><div class="balloon">🎈</div>
+        <div class="balloon">🎈</div><div class="balloon">🎈</div>
+        <div class="sparkle">✨</div><div class="sparkle">✨</div><div class="sparkle">★</div><div class="sparkle">★</div>
+    </div>
+
+    <nav id="navbar">
+        <button class="nav-dot active" onclick="go(0)"></button>
+        <button class="nav-dot" onclick="go(1)"></button>
+        <button class="nav-dot" onclick="go(2)"></button>
+        <button class="nav-dot" onclick="go(3)"></button>
+    </nav>
+
+    <main class="container">
+        <section id="s1" class="active">
+            <div class="content">
+                <h1 class="hero-text">Happy Birthday, <span class="accent-gradient">Tsabitah.</span></h1>
+                <p class="sub-text">A digital space dedicated for your special day.</p>
+                <button class="primary-btn" onclick="start()">OPEN SURPRISE</button>
+            </div>
+        </section>
+
+        <section id="s2">
+            <div class="content">
+                <div class="music-card" id="mBox">
+                    <button class="play-btn" onclick="playMusic()">▶</button>
+                    <div class="info">
+                        <h3 class="accent-gradient">Play the vibe</h3>
+                        <p>Click to start the story</p>
+                    </div>
+                </div>
+
+                <div class="letter-box" id="msg">
+                    <div class="letter-header accent-gradient">MY DEAREST YN</div>
+                    <div class="letter-body">
+                        Happy birthday, Tsabitah Rayendra ✨.<br><br>
+                        Wishing you strength and joy as you step into 21. May all your dreams take flight. Though we sometimes find things to fight about, I’m truly grateful you’re in my life. Let’s make this year amazing.<br><br>
+                        Cheers to your new chapter, yn! 💖
+                        
+                        <div class="letter-signature">
+                            <span class="signature-note">From me,</span><br>
+                            <span class="signature-name">Rarr</span>
+                        </div>
+                    </div>
+                    <button class="video-btn-aesthetic" onclick="go(2)">
+                        <span>See Video</span>
+                        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="s3">
+            <div class="content full-width">
+                <div class="video-popup-container">
+                    <div class="video-popup-header">
+                        <div class="popup-dots"><span></span><span></span><span></span></div>
+                        <span class="popup-title">Special Video for You</span>
+                    </div>
+                    <div class="video-frame">
+                        <video id="vid" controls><source src="video.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+                <button class="primary-btn" style="margin-top: 40px;" onclick="go(3)">Next ✨</button>
+            </div>
+        </section>
+
+        <section id="s4">
+            <div class="content">
+                <h1 class="hero-text accent-gradient">THANK YOU.</h1>
+                <p class="sub-text">Happy Birthday once again!</p>
+            </div>
+        </section>
+    </main>
+
+    <audio id="audio" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
